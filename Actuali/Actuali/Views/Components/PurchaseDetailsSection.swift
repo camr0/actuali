@@ -3,6 +3,9 @@ import SwiftUI
 struct PurchaseDetailsSection: View {
     let details: PurchaseDetails
     let transactionAmount: Int
+    @Binding var selectedPhoto: PurchasePhoto?
+    static let loadImagesKey = "purchaseDetailsLoadImages"
+    @AppStorage(loadImagesKey) private var loadsImages = false
     @EnvironmentObject private var budgetStore: BudgetStore
     @Environment(\.locale) private var locale
 
@@ -15,14 +18,21 @@ struct PurchaseDetailsSection: View {
                 }
                 ForEach(order.items.indices, id: \.self) { index in
                     let item = order.items[index]
-                    LabeledContent {
-                        if let total = item.totalMinor { amount(total) }
-                    } label: {
-                        Text(verbatim: item.title).lineLimit(3)
-                        if let qty = item.qty, qty > 1 {
-                            Text(verbatim: "× \(qty.formatted(.number.locale(locale)))")
+                    // Not LabeledContent: with a thumbnail in its label it drops the price onto its own line.
+                    HStack(spacing: 12) {
+                        thumbnail(for: item)
+                        VStack(alignment: .leading) {
+                            Text(verbatim: item.title).lineLimit(3)
+                            if let qty = item.qty, qty > 1 {
+                                Text(verbatim: "× \(qty.formatted(.number.locale(locale)))")
+                                    .font(.subheadline)
+                                    .foregroundStyle(.secondary)
+                            }
                         }
+                        Spacer(minLength: 0)
+                        if let total = item.totalMinor { amount(total).foregroundStyle(.secondary) }
                     }
+                    .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("purchaseDetails.item")
                 }
                 if let tax = order.taxMinor, tax != 0 {
@@ -61,7 +71,37 @@ struct PurchaseDetailsSection: View {
         }
     }
 
+    @ViewBuilder
+    private func thumbnail(for item: PurchaseDetails.Item) -> some View {
+        if let url = item.photoURL(enabled: loadsImages) {
+            AsyncImage(url: url) { phase in
+                if let image = phase.image {
+                    Button {
+                        selectedPhoto = PurchasePhoto(image: image, title: item.title)
+                    } label: {
+                        image.resizable().scaledToFit()
+                            .frame(width: 44, height: 44)
+                            .clipShape(RoundedRectangle(cornerRadius: 6))
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.borderless)
+                    .accessibilityLabel("View photo")
+                    .accessibilityValue(Text(verbatim: item.title))
+                    .accessibilityIdentifier("purchaseDetails.photo")
+                } else if phase.error == nil {
+                    ProgressView().frame(width: 44, height: 44)
+                }
+            }
+        }
+    }
+
     private func amount(_ cents: Int) -> Text {
         Text(verbatim: budgetStore.displayBalance(cents, locale: locale)).monospacedDigit()
     }
+}
+
+struct PurchasePhoto: Identifiable {
+    let id = UUID()
+    let image: Image
+    let title: String
 }

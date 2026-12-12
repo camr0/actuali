@@ -87,6 +87,12 @@ struct PurchaseDetails: Decodable {
         var title: String
         let qty: Int?
         let totalMinor: Int?
+        let img: String?
+
+        func photoURL(enabled: Bool) -> URL? {
+            guard enabled, let img, img.count <= 300 else { return nil }
+            return PurchaseDetails.httpsURL(img)
+        }
     }
 
     struct Order: Decodable {

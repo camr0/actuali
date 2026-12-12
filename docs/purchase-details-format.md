@@ -12,5 +12,6 @@ Gift for Sam
 
 - Supply `v`, `orders`, each order's `items` and each item's `title` (100 characters). List up to 25 items across all orders. Count omitted items in `more_items`. Quantities start at 1.
 - Use integer minor units in the budget currency. `charge_minor` defaults to the transaction amount (negative for purchases). Item and order `total_minor`, `tax_minor`, `shipping_minor` and `discount_minor` are positive amounts. Order `id` is a string. Order URLs require HTTPS without credentials.
+- Optional item `img` URLs require HTTPS without credentials and at most 300 characters. Actuali only loads them when Load Product Images is on (off by default).
 - Set `allocation` to `order_context_only` or `unknown` for partial matches. Only `verified` (the default) shows a combined charge.
 - Readers preserve unknown keys and text on either side. Invalid or unsupported payloads show only the summary. Missing or duplicate markers leave the whole note editable.
