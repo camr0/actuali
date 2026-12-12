@@ -93,4 +93,17 @@ struct PurchaseDetailsTests {
         let second = AddTransactionView.clearingNotes(first.0, purchase: first.1)
         #expect(second.1.summary == nil && second.1.replacingUserText("").isEmpty)
     }
+
+    @Test(arguments: [
+        ("https://shop.example/lamp.jpg", true, true),
+        ("https://shop.example/lamp.jpg", false, false),
+        ("http://shop.example/lamp.jpg", true, false),
+        ("https://user@shop.example/lamp.jpg", true, false),
+        ("https://shop.example/" + String(repeating: "a", count: 300), true, false),
+    ])
+    func photosRequireOptInAndSafeURL(_ img: String, enabled: Bool, shown: Bool) throws {
+        let json = #"{"v":1,"orders":[{"items":[{"title":"Lamp","img":"\#(img)"}]}]}"#
+        let item = try #require(PurchaseNote(Self.block(json)).details?.orders.first?.items.first)
+        #expect((item.photoURL(enabled: enabled) != nil) == shown)
+    }
 }

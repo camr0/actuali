@@ -10,6 +10,7 @@ struct AddTransactionView: View {
 
     private let editing: Transaction?
     @State private var purchase: PurchaseNote
+    @State private var purchasePhoto: PurchasePhoto?
     /// Called after a successful save (not on cancel). The optional id is the
     /// exact row written by the save path, or nil when nothing was created.
     private let onSaved: ((String?) throws -> Void)?
@@ -766,7 +767,7 @@ struct AddTransactionView: View {
                 }
 
                 if let details = purchase.details {
-                    PurchaseDetailsSection(details: details, transactionAmount: formAmountCents)
+                    PurchaseDetailsSection(details: details, transactionAmount: formAmountCents, selectedPhoto: $purchasePhoto)
                 } else if let summary = purchase.summary {
                     Section {
                         Text(verbatim: summary)
@@ -945,6 +946,20 @@ struct AddTransactionView: View {
             .navigationBarTitleDisplayMode(isEditing ? .automatic : .inline)
             .listSectionSpacing(.compact)
             .scrollDismissesKeyboard(.interactively)
+            // A List row can disappear and tear down its presentation.
+            .fullScreenCover(item: $purchasePhoto) { photo in
+                Button { purchasePhoto = nil } label: {
+                    photo.image.resizable().scaledToFit()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(.black)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Close")
+                .accessibilityValue(Text(verbatim: photo.title))
+                .accessibilityIdentifier("purchaseDetails.photoViewer")
+                .accessibilityAction(.escape) { purchasePhoto = nil }
+            }
             // The split's "left to assign" line comes and goes as amounts
             // are typed; eased, it stops knocking the rows under it about.
             .animation(AppAnimation.appearance, value: splitRemainingCents == 0)

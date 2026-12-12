@@ -1928,6 +1928,52 @@
         }
       }
     },
+    "Load Product Images" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Produktbilder laden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Load Product Images"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cargar imágenes de productos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Charger les images des produits"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carica immagini dei prodotti"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Productafbeeldingen laden"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carregar imagens dos produtos"
+          }
+        }
+      }
+    },
     "Merge with Previous Order" : {
       "localizations" : {
         "de" : {
@@ -3310,6 +3356,52 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Mostra o número de transações sem categoria no ícone do app."
+          }
+        }
+      }
+    },
+    "Shows item photos in purchase details. Photos load from the web when you open a transaction." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zeigt Artikelfotos in den Kaufdetails. Die Fotos werden beim Öffnen einer Transaktion aus dem Internet geladen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shows item photos in purchase details. Photos load from the web when you open a transaction."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Muestra fotos de los artículos en los detalles de compra. Las fotos se cargan desde internet al abrir una transacción."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affiche les photos des articles dans les détails d’achat. Les photos sont chargées depuis le web à l’ouverture d’une transaction."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra le foto degli articoli nei dettagli dell’acquisto. Le foto vengono caricate dal web quando apri una transazione."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toont artikelfoto’s in de aankoopgegevens. Foto’s worden van internet geladen wanneer je een transactie opent."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra fotos dos itens nos detalhes da compra. As fotos são carregadas da internet quando você abre uma transação."
           }
         }
       }
@@ -4964,6 +5056,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Atualizadas: %@ · Adicionadas: %@"
+          }
+        }
+      }
+    },
+    "View photo" : {
+      "comment" : "Accessibility label for an item photo that opens it full screen",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto ansehen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "View photo"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver foto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Voir la photo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vedi foto"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Foto bekijken"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ver foto"
           }
         }
       }

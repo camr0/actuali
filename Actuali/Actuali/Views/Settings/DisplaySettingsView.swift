@@ -82,6 +82,7 @@ struct DisplaySettingsView: View {
     @ObservedObject private var accountIconStore = AccountIconCustomizationStore.shared
     @State private var dashboardPages: [DashboardPage] = []
     @AppStorage(SideMargin.storageKey) private var sideMargin = SideMargin.standard
+    @AppStorage(PurchaseDetailsSection.loadImagesKey) private var loadsProductImages = false
 
     private var showAccountTypeIcons: Binding<Bool> {
         Binding(
@@ -208,6 +209,13 @@ struct DisplaySettingsView: View {
                     .accessibilityIdentifier("displaySettings.quickAddButton")
             } footer: {
                 Text("Shows a + button on Budget, Accounts and Reports for adding a transaction.")
+            }
+
+            Section {
+                Toggle("Load Product Images", isOn: $loadsProductImages)
+                    .accessibilityIdentifier("displaySettings.productImages")
+            } footer: {
+                Text("Shows item photos in purchase details. Photos load from the web when you open a transaction.")
             }
         }
         .readableWidth()
